@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ArticleAnimation from '../../components/ArticleAnimation.astro';
+import '../../styles/engineering.css';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -35,10 +37,11 @@ const articleSchema = {
   image={post.data.image}
   ogType="article"
   jsonLd={[articleSchema]}
+  tone={post.data.tone}
 >
-  <section class="band halftone tight">
+  <section class:list={['band', 'tight', post.data.tone === 'engineering' ? 'engineering-article-header' : 'halftone']}>
     <div class="section-inner">
-      <p class="eyebrow">{post.data.tag}</p>
+      <p class={post.data.tone === 'engineering' ? 'ceph-label' : 'eyebrow'}>{post.data.tag}</p>
       <h1 style="max-width: 860px;">{post.data.title}</h1>
       <p class="small">
         {post.data.author} · {post.data.pubDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
@@ -47,18 +50,23 @@ const articleSchema = {
   </section>
   <section class="band white">
     <div class="section-inner">
-      {post.data.image && (
-        <img class="post-hero-image" src={post.data.image} alt="" width="900" height="480" loading="eager" />
+      {post.data.animation && post.data.image ? (
+        <ArticleAnimation animation={post.data.animation} poster={post.data.image} alt={post.data.imageAlt || ''} width={post.data.imageWidth} height={post.data.imageHeight} />
+      ) : post.data.image && (
+        <img class="post-hero-image" src={post.data.image} alt={post.data.imageAlt || ''} width="900" height="480" loading="eager" />
       )}
       <article class="prose">
         <Content />
       </article>
-      <p style="margin-top: 40px;"><a class="button ghost" href="/news/">← All news</a></p>
+      <p style="margin-top: 40px;"><a class={post.data.tone === 'engineering' ? 'eng-text-link' : 'button ghost'} href="/news/">← All news</a></p>
     </div>
   </section>
 </Base>
 
 <style>
+  .engineering-article-header { background: #f5f8f8; }
+  .engineering-article-header h1 { font-size: 2.4rem; line-height: 1.2; }
+  @media (max-width: 600px) { .engineering-article-header h1 { font-size: 2rem; } }
   .post-hero-image {
     display: block;
     width: 100%;

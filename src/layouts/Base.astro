@@ -13,8 +13,9 @@ interface Props {
   noindex?: boolean;
   /** Extra page-specific schema.org objects, added alongside the site-wide ones. */
   jsonLd?: Record<string, unknown>[];
+  tone?: 'default' | 'engineering';
 }
-const { title, description, image, ogType = 'website', noindex = false, jsonLd = [] } = Astro.props;
+const { title, description, image, ogType = 'website', noindex = false, jsonLd = [], tone = 'default' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image || '/images/og-card.png', Astro.site);
 const isDefaultCard = !image;
@@ -61,7 +62,7 @@ const schema = [
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    {(noindex || import.meta.env.PREVIEW_NOINDEX === 'true') && <meta name="robots" content="noindex, follow" />}
     <meta property="og:site_name" content="33Mega" />
     <meta property="og:locale" content="en_GB" />
     <meta property="og:url" content={canonical} />
@@ -85,7 +86,7 @@ const schema = [
       rel="stylesheet"
     />
   </head>
-  <body>
+  <body class:list={{ 'engineering': tone === 'engineering' }}>
     <header class="site-header">
       <nav class="nav" aria-label="Main navigation">
         <a class="brand" href="/">
@@ -106,9 +107,10 @@ const schema = [
             </div>
           </div>
           <a href="/ai-consultancy/">AI Consultancy</a>
+          <a href="/ceph-consultancy/" aria-current={Astro.url.pathname === '/ceph-consultancy/' ? 'page' : undefined}>Ceph Consultancy</a>
           <a href="/about/">About</a>
           <a href="/news/">News</a>
-          <a class="button primary nav-cta" href="/contact/">Talk to an Expert</a>
+          <a class="button primary nav-cta" href={tone === 'engineering' ? '/ceph-consultancy/#enquire' : '/contact/'}>{tone === 'engineering' ? 'Discuss your project' : 'Talk to an Expert'}</a>
         </div>
       </nav>
     </header>
@@ -125,7 +127,7 @@ const schema = [
             <span class="wordmark">33MEGA</span>
           </a>
           <p class="footer-tag">Every human. 33 megatons of good.</p>
-          <p class="small-light">Fully supported media storage, built on proven open source.<br />Cardiff, UK.</p>
+          <p class="small-light">{tone === 'engineering' ? 'Storage consultancy and managed operations, built on proven open source.' : 'Fully supported media storage, built on proven open source.'}<br />Cardiff, UK.</p>
         </div>
         <div>
           <h4>The Atom</h4>
@@ -139,13 +141,14 @@ const schema = [
           <h4>Company</h4>
           <a href="/about/">About us</a>
           <a href="/ai-consultancy/">AI Consultancy</a>
+          <a href="/ceph-consultancy/">Ceph Consultancy</a>
           <a href="/news/">News</a>
           <a href="/contact/">Contact</a>
         </div>
         <div>
           <h4>Talk to us</h4>
           <a href="mailto:33@33mega.cloud">33@33mega.cloud</a>
-          <p class="small-light">One number to call, answered by media workflow experts — not a triage script.</p>
+          <p class="small-light">{tone === 'engineering' ? 'Discuss your architecture, your existing cluster or your next infrastructure project.' : 'One number to call, answered by media workflow experts — not a triage script.'}</p>
         </div>
       </div>
       <div class="section-inner footer-legal">
@@ -256,7 +259,7 @@ const schema = [
       .nav-dropdown-menu a:hover { background: var(--paper-dim); color: var(--magenta-deep); }
       .nav-toggle { display: none; }
 
-      @media (max-width: 900px) {
+      @media (max-width: 1100px) {
         .nav-toggle {
           display: flex;
           flex-direction: column;

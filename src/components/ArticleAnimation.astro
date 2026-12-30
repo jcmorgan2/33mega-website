@@ -1,0 +1,36 @@
+---
+interface Props { animation: string; poster: string; alt: string; width?: number; height?: number; }
+const { animation, poster, alt, width = 960, height = 540 } = Astro.props;
+---
+<figure class="article-animation" data-article-animation>
+  <img src={poster} data-animation={animation} data-poster={poster} alt={alt} width={width} height={height} loading="eager" />
+  <div class="animation-controls"><button type="button" aria-pressed="false" aria-label="Play animation" title="Play animation" hidden>&#9654;</button></div>
+</figure>
+<script>
+  for (const figure of document.querySelectorAll<HTMLElement>('[data-article-animation]')) {
+    const image = figure.querySelector<HTMLImageElement>('img')!;
+    const button = figure.querySelector<HTMLButtonElement>('button')!;
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let playing = false;
+    function setPlaying(next: boolean) {
+      playing = next;
+      image.src = (playing ? image.dataset.animation : image.dataset.poster)!;
+      const label = playing ? 'Pause animation' : 'Play animation';
+      button.textContent = playing ? '"' : '\u25B6';
+      button.setAttribute('aria-label', label);
+      button.title = label;
+      button.setAttribute('aria-pressed', String(playing));
+    }
+    button.hidden = false;
+    setPlaying(!preference.matches);
+    preference.addEventListener('change', () => setPlaying(!preference.matches));
+    button.addEventListener('click', () => setPlaying(!playing));
+  }
+</script>
+<style>
+  .article-animation { max-width: 960px; margin: 0 0 42px; }
+  img { display: block; width: 100%; height: auto; background: #f3f6f6; border: 1px solid #d9dfe1; border-radius: 6px; }
+  .animation-controls { display: flex; justify-content: flex-end; margin-top: 12px; }
+  button { display: grid; place-items: center; padding: 0; width: 36px; height: 36px; background: #fff; color: #24282b; border: 1px solid #aebfc5; border-radius: 4px; font: 700 1.15rem var(--font-body); cursor: pointer; }
+  button:focus-visible { outline: 2px solid #087b8b; outline-offset: 3px; }
+</style>

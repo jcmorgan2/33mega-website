@@ -1,0 +1,34 @@
+<form class="ceph-form" action="mailto:33@33mega.cloud" method="POST" enctype="text/plain">
+  <div class="form-pair"><label>Name <span aria-hidden="true">*</span><input name="name" autocomplete="name" required /></label><label>Work email <span aria-hidden="true">*</span><input type="email" name="email" autocomplete="email" required /></label></div>
+  <label>Organisation<input name="organisation" autocomplete="organization" /></label>
+  <div class="form-pair"><label>Project stage<select name="project_stage"><option>Planning a new cluster</option><option>Reviewing an existing cluster</option><option>Looking for managed operations</option><option>Exploring the options</option></select></label><label>Approximate capacity<input name="capacity" placeholder="e.g. 500 TB usable" /></label></div>
+  <label>What would you like to achieve? <span aria-hidden="true">*</span><textarea name="message" required minlength="10" rows="5" placeholder="Your workloads, current challenges and intended timescale"></textarea></label>
+  <p class="ceph-form-error" role="alert" hidden></p>
+  <button class="eng-button" type="submit">Prepare email enquiry <span aria-hidden="true">&rarr;</span></button>
+  <p class="form-footnote">Opens your email application with these details addressed to 33@33mega.cloud. Required fields are marked *.</p>
+</form>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.ceph-form')!;
+  const error = form.querySelector<HTMLParagraphElement>('.ceph-form-error')!;
+  form.noValidate = true;
+  form.addEventListener('invalid', (event) => {
+    const field = event.target as HTMLInputElement;
+    const messages: Record<string, string> = { name: 'Please enter your name.', email: 'Please enter a valid email address.', message: 'Message must be at least 10 characters long.' };
+    error.textContent = messages[field.name] || field.validationMessage;
+    error.hidden = false;
+  }, true);
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.checkValidity()) return;
+    const data = new FormData(form);
+    if (String(data.get('message')).trim().length < 10) {
+      error.textContent = 'Message must be at least 10 characters long.';
+      error.hidden = false;
+      form.querySelector<HTMLTextAreaElement>('textarea')?.focus();
+      return;
+    }
+    const body = ['Ceph Consultancy enquiry', '', `Name: ${data.get('name')}`, `Email: ${data.get('email')}`, `Organisation: ${data.get('organisation')}`, `Project stage: ${data.get('project_stage')}`, `Capacity: ${data.get('capacity')}`, '', data.get('message')].join('\n');
+    error.hidden = true;
+    window.location.href = `mailto:33@33mega.cloud?subject=${encodeURIComponent('Ceph Consultancy enquiry')}&body=${encodeURIComponent(body)}`;
+  });
+</script>

@@ -21,6 +21,7 @@ Marketing website for [33mega.cloud](https://33mega.cloud), built with [Astro](h
 | `/atom/` | The Atom platform |
 | `/atom/file/` · `/atom/object/` · `/atom/block/` | Use-case pages |
 | `/ai-consultancy/` | All services under one banner |
+| `/ceph-consultancy/` | Ceph engineering and managed operations across industries |
 | `/about/` | Origin story, mission, founders, exit promise |
 | `/news/` | Blog / news feed (content collection + RSS at `/rss.xml`) |
 | `/contact/` | Contact |
@@ -64,6 +65,11 @@ firebase deploy --only hosting --project production
 npm run build
 firebase hosting:channel:deploy preview --project preview
 ```
+
+For the Ceph consultancy review, build with `PREVIEW_NOINDEX=true npm run build`
+then deploy with `firebase hosting:channel:deploy ceph-consultancy --project mega33-preview --expires 30d`.
+This marks all preview pages `noindex`; build normally before any production deployment.
+The Ceph enquiry form prepares an email in the visitor's email application.
 
 ### Custom domain / DNS (IONOS)
 
