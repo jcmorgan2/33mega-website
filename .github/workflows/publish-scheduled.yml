@@ -1,0 +1,77 @@
+name: Publish scheduled posts
+
+# Runs around the mornings that have posts in scheduled/. GitHub often starts
+# timed jobs late, so the first run starts early and waits for the exact time.
+# Later runs are a safety net and do nothing if the post is already live.
+# Times are UTC, which is UK time in winter.
+on:
+  schedule:
+    - cron: '17 8 31 12 *'
+    - cron: '17 8 1-4 1 *'
+    - cron: '7 9,10,12 31 12 *'
+    - cron: '7 9,10,12 1-4 1 *'
+  workflow_dispatch:
+    inputs:
+      pretend_now:
+        description: 'Dry run: UK time to pretend it is, e.g. 2027-01-04T0900 (nothing is published)'
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-scheduled
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PRETEND: ${{ inputs.pretend_now }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install --no-audit --no-fund --no-package-lock
+
+      - name: Wait for the publish time, then move due posts into the site
+        run: |
+          if [ -n "$PRETEND" ]; then
+            node scripts/publish-scheduled.mjs --now "$PRETEND"
+          else
+            node scripts/publish-scheduled.mjs --wait 60
+          fi
+
+      - name: Commit
+        id: commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A scheduled src/content/news public/media/uploads
+          git diff --cached --stat
+          git diff --cached --quiet || git commit -qm '[content] publish scheduled post'
+          git pull --rebase origin main
+          if [ -n "$PRETEND" ]; then git push --dry-run origin HEAD:main; else git push origin HEAD:main; fi
+
+      - name: Is anything on main missing from the live site?
+        id: live
+        run: |
+          for f in src/content/news/*.md; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://33mega.cloud/news/$(basename "$f" .md)/")
+            echo "$code $f"
+            [ "$code" = 200 ] || echo "deploy=true" >> "$GITHUB_OUTPUT"
+          done
+
+      - run: npm run build
+        if: steps.live.outputs.deploy == 'true'
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        if: steps.live.outputs.deploy == 'true' && env.PRETEND == ''
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: mega33-cloud
+          channelId: live
