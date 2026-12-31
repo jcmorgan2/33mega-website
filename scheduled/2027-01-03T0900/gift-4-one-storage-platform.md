@@ -1,6 +1,9 @@
 ---
 title: "One Storage Platform. No More Storage Silos."
 description: "How many storage systems does a media company really need?"
+seoTitle: "Unified File, Object and Block Storage"
+seoDescription: "Replace separate edit, nearline and archive systems with one Ceph platform. See how The Atom brings file, object and block storage together."
+series: "33Mega Gifts 2027"
 pubDate: 2027-01-03
 author: "33Mega"
 tag: "GIFT #4 / THE GIFT OF SIMPLICITY"

@@ -1,6 +1,9 @@
 ---
 title: "Storage That Thinks"
 description: "Storage has got faster. It’s certainly got bigger. But has it really got any smarter?"
+seoTitle: "Smarter Media Workflow Orchestration"
+seoDescription: "Is there a less complex, open-source driven way to handle workflow orchestration, DAM, MAM and PAM? Help shape 33Mega's 2027 R&D."
+series: "33Mega Gifts 2027"
 pubDate: 2027-01-02
 author: "33Mega"
 tag: "GIFT #3 / THE GIFT OF INTELLIGENCE"

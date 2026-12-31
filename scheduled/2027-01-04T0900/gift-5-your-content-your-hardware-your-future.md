@@ -1,6 +1,9 @@
 ---
 title: "Your Content. Your Hardware. Your Future."
 description: "When you buy a storage system, what are you signing up to?"
+seoTitle: "Open-Source Media Storage Without Lock-In"
+seoDescription: "Own your storage, choose who supports it and keep the freedom to leave. How The Atom uses open-source technology and standard hardware."
+series: "33Mega Gifts 2027"
 pubDate: 2027-01-04
 author: "33Mega"
 tag: "GIFT #5 / THE GIFT OF FREEDOM"

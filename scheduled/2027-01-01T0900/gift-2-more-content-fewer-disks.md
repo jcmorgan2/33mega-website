@@ -1,6 +1,9 @@
 ---
 title: "More content. Fewer disks."
 description: "What’s better than buying more storage? Discovering you don’t need to."
+seoTitle: "Ceph FastEC and Deduplication for Media"
+seoDescription: "How erasure coding, FastEC and deduplication in Ceph can help media teams fit more content on the same disks, with a 600 TB worked example."
+series: "33Mega Gifts 2027"
 pubDate: 2027-01-01
 author: "33Mega"
 tag: "GIFT #2 / THE GIFT OF CAPACITY"

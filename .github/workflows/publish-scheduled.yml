@@ -10,6 +10,10 @@ on:
     - cron: '17 8 1-4 1 *'
     - cron: '7 9,10,12 31 12 *'
     - cron: '7 9,10,12 1-4 1 *'
+  # Main trigger: Google Cloud Scheduler, 09:00 and 09:15 UK time (see ARCHITECTURE.md).
+  # The crons above are the backup.
+  repository_dispatch:
+    types: [publish-scheduled]
   workflow_dispatch:
     inputs:
       pretend_now:
@@ -27,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      PRETEND: ${{ inputs.pretend_now }}
+      PRETEND: ${{ inputs.pretend_now || github.event.client_payload.pretend_now }}
     steps:
       - uses: actions/checkout@v4
         with:

@@ -155,3 +155,13 @@ The IntroTeach repo nests the Astro site under `site/`; **this repo has the Astr
 site at the root**, so the editable paths are `src/content/news/…`,
 `src/data/extra-slides.json` and `public/media/…` (no `site/` prefix). The admin
 app lives under `admin/`. See `admin/README.md` for deploy steps.
+
+## Scheduled posts
+
+Approved posts wait in `scheduled/<YYYY-MM-DDTHHMM>/` (UK time), outside the site build.
+`.github/workflows/publish-scheduled.yml` moves due posts into the site, commits and deploys.
+
+GitHub's own timers are only a backup: on 31 December 2026 none of them fired. The main
+trigger is a Google Cloud Scheduler job, `mega33-publish-scheduled`, which runs the Cloud Run
+job of the same name. That sends GitHub a `publish-scheduled` repository event, using the
+GitHub token already held in Secret Manager. Extend the dates in both places for new posts.

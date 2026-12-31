@@ -1,6 +1,9 @@
 ---
 title: "Ceph, but 5× faster?"
 description: "How much faster could your storage get without changing a single drive?"
+seoTitle: "Faster CephFS and NVMe Media Storage"
+seoDescription: "Selected IO500 tests show up to 4–5× CephFS read bandwidth from a Linux client update. See what faster Ceph storage means for post houses."
+series: "33Mega Gifts 2027"
 pubDate: 2026-12-31
 author: "33Mega"
 tag: "GIFT #1 / THE GIFT OF SPEED"

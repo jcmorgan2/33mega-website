@@ -6,6 +6,11 @@ const news = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    // What search results and link previews show; the page itself keeps title/description.
+    seoTitle: z.string().optional(),
+    seoDescription: z.string().optional(),
+    // Posts sharing a series name link to each other.
+    series: z.string().optional(),
     pubDate: z.coerce.date(),
     author: z.string().default('33Mega'),
     tag: z.string().default('News'),
